@@ -1,0 +1,5 @@
+id	family	tp	fp	fn	precision	recall	f1	distance
+example_1	synthetic	3	0	0	1.0	1.0	1.0	0
+example_2	synthetic	2	0	1	1.0	0.6666666666666666	0.8	1
+example_3	synthetic	0	0	2		0.0	0.0	2
+example_4	synthetic	0	0	0				0

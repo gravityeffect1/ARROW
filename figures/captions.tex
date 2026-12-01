@@ -1,0 +1,82 @@
+% ---------------------------------------------------------------------------
+% ARROW / ArchiveII figures — LaTeX snippets and captions.
+% All figures are sized for a double column (<= 180 mm; Nature 183 mm,
+% Frontiers 180 mm). Use figure* in two-column classes.
+% Numbers quoted below come from figures/stats/*.csv for the current run
+% (ViennaRNA 2.8.0, input SHA-256 59a6279234...). Re-check them if the
+% benchmark is re-run.
+% Requires: \usepackage{graphicx}
+% ---------------------------------------------------------------------------
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_workflow.pdf}
+  \caption{\textbf{Benchmark workflow.}
+  (1)~ArchiveII provides 3,975 RNAs with reference secondary structures.
+  (2)~Records are excluded if they fall outside the four target families,
+  use non-nested (pseudoknot) bracket notation, duplicate an earlier
+  sequence--structure--family triple, or exceed 512\,nt. Pseudoknotted
+  references are excluded rather than stripped to nested pairs.
+  (3)~The remaining 2,393 RNAs comprise 5S rRNA, SRP RNA, tRNA and
+  RNase~P RNA. (4)~Each sequence is folded once with ViennaRNA~2.8.0 using
+  default parameters, giving the minimum-free-energy (MFE), centroid and
+  maximum-expected-accuracy (MEA, $\gamma = 1$) structures and the ensemble
+  diversity. (5)~Predictions are scored by exact base-pair matching
+  (no slippage tolerance). (6)~Estimators are compared within families
+  on identical records. All counts in the diagram are read from the
+  pipeline outputs.}
+  \label{fig:workflow}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_accuracy.pdf}
+  \caption{\textbf{Accuracy of three ViennaRNA estimators across RNA families.}
+  \textbf{a},~Distribution of per-record F1 (violins: kernel density
+  truncated to the observed range and scaled to equal width; white bars:
+  medians; symbols with error bars: mean and 95\% confidence interval).
+  \textbf{b},~Precision and \textbf{c},~recall pooled over all base pairs
+  in a family (micro-averaged), with 95\% confidence intervals.
+  Confidence intervals are percentile bootstraps (4,000 resamples) that
+  resample organisms rather than records, because several records can come
+  from one organism. They do not account for homology between organisms and
+  should be read as descriptive. $n$ is the number of records per family;
+  all three estimators are scored on the same records. RNase~P RNA
+  ($n = 34$) is the subset of ArchiveII RNase~P entries without pseudoknot
+  notation and may not represent the family.}
+  \label{fig:accuracy}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_paired.pdf}
+  \caption{\textbf{Paired differences from the MFE structure on identical records.}
+  \textbf{a},~Mean paired difference
+  $\Delta\mathrm{F1} = \mathrm{F1}_{\text{estimator}} - \mathrm{F1}_{\text{MFE}}$
+  with 95\% organism-cluster bootstrap confidence intervals (4,000
+  resamples); the dashed line marks no difference. For 5S rRNA, the
+  centroid and MEA structures are both slightly more accurate than MFE
+  (mean $\Delta\mathrm{F1} \approx +0.02$). For SRP RNA and tRNA, the
+  intervals include zero. \textbf{b},~Percentage of records on which each
+  estimator scores better than, the same as ($|\Delta\mathrm{F1}| \le 10^{-9}$),
+  or worse than MFE. Segments below 9\% are not labelled; exact values are
+  in Supplementary Table (\texttt{figures/stats/fig3\_paired.csv}). Ties
+  are common because the three estimators often return the same structure.}
+  \label{fig:paired}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_uncertainty.pdf}
+  \caption{\textbf{MFE accuracy falls as thermodynamic ensemble diversity rises.}
+  Each point is one record. The x-axis shows ensemble diversity: the
+  expected base-pair distance between structures in the Boltzmann ensemble,
+  divided by sequence length. The y-axis shows the F1 of the MFE structure.
+  Black lines show the median F1 within equal-count bins of diversity
+  (8~bins; 4 for RNase~P RNA) and grey bands the interquartile range; no
+  model is fitted. $\rho$ is Spearman's rank correlation with a 95\%
+  organism-cluster bootstrap confidence interval (2,000 resamples). The
+  associations are descriptive and computed within each family; they do not
+  establish that diversity predicts error for new families.}
+  \label{fig:uncertainty}
+\end{figure*}
