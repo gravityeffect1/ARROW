@@ -1,4 +1,4 @@
-family,n,spearman_rho
+family,n,spearman_rho_error
 5S_rRNA,1149,0.4853916537034358
 RNaseP,34,0.5186430378403686
 SRP,717,0.4954541089870729
