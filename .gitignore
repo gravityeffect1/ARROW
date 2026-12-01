@@ -1,0 +1,25 @@
+# Environments and local state
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+build/
+dist/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.zip
+
+# Source data and per-record outputs are regenerated locally
+data/*
+!data/README.md
+results/archiveii/predictions.csv
+results/archiveii/exclusions.csv
+results/archiveii/paired_differences.csv

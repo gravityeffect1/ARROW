@@ -1,0 +1,10 @@
+{
+  "input_sha256": "59a6279234fe55cb826db7d922518a9e07612d8539858571d5fba833bf0aa741",
+  "viennarna_version": "2.8.0",
+  "max_length": 512,
+  "input_n": 3975,
+  "included_n": 2393,
+  "excluded_n": 1582,
+  "mea_gamma": 1.0,
+  "reference_policy": "exclude nonstandard notation; deduplicate exact sequence/reference/family triples"
+}

@@ -1,0 +1,4 @@
+-r figures_src/requirements.txt
+ViennaRNA==2.8.0
+datasets
+tqdm
